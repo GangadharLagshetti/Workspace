@@ -1,0 +1,48 @@
+version: "3.8"
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: cfsdb
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: app@123
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3309:3306"   # Host:Container
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  backend:
+    build:
+      context: ./login-service
+    container_name: backend-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/cfsdb
+      SPRING_DATASOURCE_USERNAME: appuser
+      SPRING_DATASOURCE_PASSWORD: app@123
+    ports:
+      - "8085:8081"   # Host:Container
+    depends_on:
+      - mysql-db
+    command: >
+      sh -c "until nc -z mysql-db 3306; do echo 'Waiting for MySQL...'; sleep 2; done;
+             echo 'MySQL is up! Starting backend...';
+             java -jar app.jar"
+
+  frontend:
+    build:
+      context: ./demo
+      args:
+        VITE_API_URL: "http://backend-service:8081"
+    container_name: frontend-service
+    ports:
+      - "3005:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:

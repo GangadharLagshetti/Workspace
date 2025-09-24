@@ -1,0 +1,19 @@
+version: "3.8"
+services:
+  backend:
+    build:
+      context: "C:/Users/Gangadhar/Desktop/login-service"
+    container_name: backend-service
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: "D:/VS_Workspace/demo"
+      args:
+        VITE_API_URL: "http://backend:8080"
+    container_name: frontend-service
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend

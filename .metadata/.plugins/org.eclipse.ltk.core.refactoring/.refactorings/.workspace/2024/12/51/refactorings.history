@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;Authentication-Service&apos;" deleteContents="true" description="Delete resource &apos;Authentication-Service&apos;" element1="/Authentication-Service" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1734283302760"/>
+</session>

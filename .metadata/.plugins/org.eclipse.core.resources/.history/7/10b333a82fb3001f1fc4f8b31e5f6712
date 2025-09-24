@@ -1,0 +1,19 @@
+package com.example.demo.stream;
+
+import java.util.Arrays;
+import java.util.List;
+
+public class AverageAllNumbers {
+
+    public static void main(String[] args) {
+        // List of numbers
+        List<Integer> numbers = Arrays.asList();
+
+        // Use average() method to calculate average
+        double avg = numbers.stream()
+                            .mapToInt(Integer::intValue) // Convert to IntStream
+                            .average(); // Calculate average
+        
+        System.out.println("Average: " + avg);
+    }
+}
