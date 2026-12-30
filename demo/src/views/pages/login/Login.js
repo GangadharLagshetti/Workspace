@@ -44,7 +44,7 @@ const Login = () => {
 
     try {
       // Call login API
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8081";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8085";
       const response = await fetch(`${API_URL}/auth/login`, {
         method: 'POST',
         headers: {
@@ -56,10 +56,10 @@ const Login = () => {
       if (response.ok) {
         const user = await response.json();
         // Store user data in local storage or using a state management solution
-        localStorage.setItem('user', JSON.stringify(user)); 
+        localStorage.setItem('user', JSON.stringify(user));
         //navigate('/dashboard');  // Navigate to dashboard after successful login
         // D:\VS_Workspace\demo\src\views\dashboard\Dashboard.js
-        navigate('/', { replace: true }); 
+        navigate('/', { replace: true });
         console.log("sdfsd:: ");
       } else {
         const error = await response.text();

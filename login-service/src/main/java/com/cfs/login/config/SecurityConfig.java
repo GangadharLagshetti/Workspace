@@ -42,7 +42,7 @@ public class SecurityConfig {
         		//.cors(cors -> cors.disable())
 		        .cors(cors -> cors.configurationSource(request -> {
 		            var corsConfig = new org.springframework.web.cors.CorsConfiguration();
-		            corsConfig.setAllowedOrigins(List.of("http://localhost:3000", "http://192.168.29.127:3000", "*")); // Frontend origin
+		            corsConfig.setAllowedOrigins(List.of("http://localhost:3000", "http://localhost:3005"));
 		            corsConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 		            //corsConfig.setAllowedHeaders(List.of("*"));
 		            corsConfig.setAllowedHeaders(List.of("Authorization", "Content-Type", "Accept"));
@@ -51,6 +51,9 @@ public class SecurityConfig {
 		        }))
                 .authorizeHttpRequests(requests -> requests
                 .requestMatchers("/auth/register", "/auth/login").permitAll() // Public Endpoints
+                .requestMatchers("/api/users/current-user").authenticated()
+                // No admin role exists yet, so user management is closed
+                .requestMatchers("/api/users", "/api/users/**").denyAll()
                 .anyRequest().authenticated())
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(point))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));

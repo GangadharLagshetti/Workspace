@@ -51,7 +51,7 @@ const Register = () => {
 
     try {
       // Call the registration API
-      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8081";
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8085";
       const response = await fetch(`${API_URL}/auth/register`, {
         method: 'POST',
         headers: {

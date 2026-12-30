@@ -89,13 +89,12 @@ public class User implements UserDetails {
 	}
 	@Override
 	public String toString() {
-		return "User [id=" + id + ", username=" + username + ", password=" + password + ", userEmailId=" + userEmailId
+		return "User [id=" + id + ", username=" + username + ", userEmailId=" + userEmailId
 				+ ", companyId=" + companyId + ", branchId=" + branchId + ", roles=" + roles + "]";
 	}
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
-		// TODO Auto-generated method stub
-		return null;
+		return java.util.List.of();
 	}
 	
 }

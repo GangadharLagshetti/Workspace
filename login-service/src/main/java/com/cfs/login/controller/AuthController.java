@@ -47,15 +47,11 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<JwtResponse> login(@RequestBody JwtRequest request) {
-        System.out.println("50 request.getUsername(): "+request.getUsername()+"   ::  request.getPassword():: "+request.getPassword());
         this.doAuthenticate(request.getUsername(), request.getPassword());
-        System.out.println("52 request.getUsername(): "+request.getUsername()+"   ::  request.getPassword():: "+request.getPassword());
         UserDetails userDetails = userDetailsService.loadUserByUsername(request.getUsername());
         // Fetch user rights (e.g., screen IDs) from the database or service
         List<String> userRights = userService.fetchUserRightsByUsername(request.getUsername());
-    	System.out.println("ithe pan allaa ::"+userRights);
         String token = this.helper.generateToken(userDetails, userRights);
-        System.out.println("token:: "+token);
         JwtResponse jwtResponse = new JwtResponse(token, userDetails.getUsername(),userRights);
         return new ResponseEntity<>(jwtResponse, HttpStatus.OK);
  
@@ -63,10 +59,8 @@ public class AuthController {
     }
 
 	private void doAuthenticate(String email, String password) {
-		System.out.println("authentication:: ");
         UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(email, password);
         try {
-    		System.out.println("authentication:: "+authentication);
             manager.authenticate(authentication);
         } catch (BadCredentialsException e) {
             throw new BadCredentialsException(" Invalid Username or Password  !!");
@@ -74,6 +68,7 @@ public class AuthController {
     }
 
     @ExceptionHandler(BadCredentialsException.class)
+    @org.springframework.web.bind.annotation.ResponseStatus(HttpStatus.UNAUTHORIZED)
     public String exceptionHandler() {
         return "Credentials Invalid !!";
     }
@@ -82,7 +77,6 @@ public class AuthController {
     @GetMapping("/validate")
     public ResponseEntity<String> validateToken(@RequestHeader("Authorization") String token) {
         try {
-        	System.out.println("isValid:: ");
             // Remove "Bearer " prefix from the token (if it exists)
             if (token != null && token.startsWith("Bearer ")) {
                 token = token.substring(7); // Extract the token part
@@ -92,7 +86,6 @@ public class AuthController {
 
             // Validate the token using JwtHelper
             boolean isValid = helper.validateToken(token,userDetails);
-        	System.out.println("isValid:: "+isValid);
             if (isValid) {
                 return new ResponseEntity<>("Token is valid", HttpStatus.OK);
             } else {

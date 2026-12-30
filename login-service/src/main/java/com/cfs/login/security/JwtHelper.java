@@ -26,8 +26,8 @@ public class JwtHelper {
     //public static final long JWT_TOKEN_VALIDITY = 1 * 60; // 1 minute in seconds
 
     //    public static final long JWT_TOKEN_VALIDITY =  60;
-    //private String secret = "afafasfafafasfasfasfafacasdasfasxASFACASDFACASDFASFASFDAFASFASDAADSCSDFADCVSGCFVADXCcadwavfsfarvf";
-    private String secret = "NkXYc1xH+TcKr3b71hjlOmhds/QgfkgKuH1hB4EXklXmiyLpPbDibftVDLnb9YuY2HMu0v8Ba6LOtY3mjMOxqg==";
+    @org.springframework.beans.factory.annotation.Value("${jwt.secret}")
+    private String secret;
 
     //retrieve username from jwt token
     public String getUsernameFromToken(String token) {
@@ -46,7 +46,6 @@ public class JwtHelper {
 
     //for retrieveing any information from token we will need the secret key
     private Claims getAllClaimsFromToken(String token) {
-    	System.out.println("token:::: "+token);
 
         JwtParser parser = Jwts.parser()
                 .setSigningKey(Base64.getDecoder().decode(secret))  // Decode the Base64 secret
@@ -58,7 +57,6 @@ public class JwtHelper {
             e.printStackTrace();
             // Handle parsing errors (e.g., invalid token, signature mismatch)
         }
-        System.out.println("::claims: "+claims+" :: "+claims.getSubject()+" :: "+claims.getIssuedAt()+" :: "+claims.getExpiration());
         return claims;
     }
 

@@ -15,11 +15,17 @@ services:
       - "3309:3306"   # Host:Container
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
 
   backend:
     build:
       context: ./login-service
     container_name: backend-service
+    restart: on-failure
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/cfsdb
       SPRING_DATASOURCE_USERNAME: appuser
@@ -37,7 +43,7 @@ services:
     build:
       context: ./demo
       args:
-        VITE_API_URL: "http://backend-service:8081"
+        VITE_API_URL: "http://localhost:8085"
     container_name: frontend-service
     ports:
       - "3005:80"

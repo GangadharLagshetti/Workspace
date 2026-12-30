@@ -61,6 +61,9 @@ public class UserService {
         if (userRepository.existsByUsername(user.getUsername())) {
             throw new Exception("Username already exists!");
         }
+        // Never trust an id or role sent by the client
+        user.setId(null);
+        user.setRoles(null);
         // Encrypt password before saving
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);  
